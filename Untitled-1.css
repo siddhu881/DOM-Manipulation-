@@ -1,0 +1,81 @@
+/* Basic setup */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Using CSS Grid for the main page structure */
+.grid-container {
+    display: grid;
+    /* Define grid template areas for a mobile-first approach */
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "sidebar"
+        "footer";
+}
+
+/* Assign elements to their grid areas */
+.header { grid-area: header; background: #333; color: #fff; padding: 1rem; text-align: center; }
+.nav { grid-area: nav; background: #444; }
+.main { grid-area: main; padding: 1rem; }
+.sidebar { grid-area: sidebar; background: #f4f4f4; padding: 1rem; }
+.footer { grid-area: footer; background: #333; color: #fff; padding: 1rem; text-align: center; }
+
+/* Using Flexbox for the navigation bar items */
+.nav {
+    display: flex;
+    flex-direction: column; /* Stack links vertically on mobile */
+    align-items: center;
+}
+
+.nav a {
+    color: white;
+    padding: 1rem;
+    text-decoration: none;
+    display: block;
+}
+
+.nav a:hover {
+    background: #555;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Tablet layout */
+@media (min-width: 768px) {
+    .grid-container {
+        /* Redefine grid for tablets: 3-column layout, sidebar on the right */
+        grid-template-columns: 3fr 1fr;
+        grid-template-areas:
+            "header  header"
+            "nav     nav"
+            "main    sidebar"
+            "footer  footer";
+    }
+
+    .nav {
+        flex-direction: row; /* Layout links horizontally on tablets */
+        justify-content: center;
+    }
+}
+
+/* Desktop layout */
+@media (min-width: 1024px) {
+    .grid-container {
+        /* Redefine grid for desktops: 3-column layout */
+        grid-template-columns: 1fr 4fr 1fr;
+        grid-template-areas:
+            "header header  header"
+            "nav    main    sidebar"
+            "footer footer  footer";
+    }
+    
+    .nav {
+        flex-direction: column; /* Stack links vertically in the nav column */
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+}
